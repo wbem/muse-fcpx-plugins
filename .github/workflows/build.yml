@@ -61,7 +61,12 @@ jobs:
     name: 编译 ${{ matrix.display }}
     needs: select
     if: needs.select.outputs.count != '0'
-    runs-on: macos-15
+    # 2026-12-08: macos-15 (arm64) 两次都拿不到 runner
+    # ("job was not acquired by Runner of type hosted")，改用
+    # macos-15-intel (x86_64)，属于另一个容量池，截止约 2027-08
+    # 仍可用。只影响编译，不影响产物在 Apple Silicon Mac 上的使用
+    #（产物仍按原架构设置编译）。
+    runs-on: macos-15-intel
     timeout-minutes: 60
     strategy:
       fail-fast: false
