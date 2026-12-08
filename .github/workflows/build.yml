@@ -1,0 +1,143 @@
+name: Build Muse FCPX Plugins (macOS)
+
+# 手动触发为主。push 到 main 时也可以触发，但只有提交信息里写了
+# [ci build] 才真的编译，避免每次推送都烧 macOS 分钟。
+# 公开仓库：标准 macOS runner 免费；私有仓库：每月 $12 额度约 193 个
+# macOS 分钟（$0.062/分钟），artifact 存储 500 MB。价格以 GitHub
+# 计费文档为准，见 README 第 0 步。
+on:
+  workflow_dispatch:
+    inputs:
+      plugins:
+        description: "要编译的插件 slug，逗号分隔；all 表示全部 20 个（见 plugins.json）"
+        required: false
+        default: "all"
+        type: string
+      configuration:
+        description: "编译配置"
+        required: false
+        default: "Release"
+        type: choice
+        options:
+          - Release
+          - Debug
+  push:
+    branches: [main]
+    paths:
+      - "plugins/**"
+      - "Shared/**"
+      - "scripts/**"
+      - ".github/workflows/build.yml"
+      - "plugins.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: muse-fcpx-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  select:
+    name: 选择要编译的插件
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.select.outputs.matrix }}
+      count: ${{ steps.select.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 选择插件
+        id: select
+        run: |
+          if [[ "${{ github.event_name }}" == "push" ]] && ! grep -q "\[ci build\]" <<< "${{ github.event.head_commit.message }}"; then
+            echo 'matrix={"include":[]}' >> "$GITHUB_OUTPUT"
+            echo 'count=0' >> "$GITHUB_OUTPUT"
+            echo "push 触发但提交信息里没有 [ci build]，跳过编译（见 README）。"
+          else
+            python3 scripts/select-plugins.py --filter "${{ inputs.plugins || 'all' }}"
+          fi
+
+  build:
+    name: 编译 ${{ matrix.display }}
+    needs: select
+    if: needs.select.outputs.count != '0'
+    runs-on: macos-15
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.select.outputs.matrix) }}
+    env:
+      FXPLUG_SDK_URL: ${{ secrets.FXPLUG_SDK_URL }}
+      FXPLUG_SDK_RELEASE_TAG: ${{ secrets.FXPLUG_SDK_RELEASE_TAG }}
+      FXPLUG_SDK_ASSET_NAME: ${{ secrets.FXPLUG_SDK_ASSET_NAME }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 检查 SDK 来源（fail fast）
+        run: |
+          if [[ -z "${FXPLUG_SDK_URL:-}" && ( -z "${FXPLUG_SDK_RELEASE_TAG:-}" || -z "${FXPLUG_SDK_ASSET_NAME:-}" ) ]]; then
+            echo "::error::未设置 FXPLUG_SDK_URL，请按 README 第 2 步提供 FxPlug 4 SDK / FXPLUG_SDK_URL is not set. Please provide the FxPlug 4 SDK as described in README step 2."
+            echo "请在仓库 Settings > Secrets and variables > Actions 里设置："
+            echo "  方式 A：FXPLUG_SDK_URL = SDK 安装包（.pkg/.dmg/.zip）的直链"
+            echo "  方式 B：FXPLUG_SDK_RELEASE_TAG + FXPLUG_SDK_ASSET_NAME = 本仓库 Release 附件"
+            echo "SDK 不在 GitHub runner 里自带，也无法自动从 Apple 下载。"
+            exit 1
+          fi
+          echo "已提供 SDK 来源，继续。"
+
+      - name: 结构自查（不编译）
+        run: python3 scripts/validate.py --no-write
+
+      - name: 安装 FxPlug 4 SDK
+        run: bash scripts/install-sdk.sh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 生成工程并编译
+        run: |
+          bash scripts/build-macos.sh \
+            --plugin "${{ matrix.slug }}" \
+            --configuration "${{ inputs.configuration || 'Release' }}"
+
+      - name: 上传编译产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: muse-${{ matrix.slug }}
+          path: dist/${{ matrix.slug }}/
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: 上传构建日志（失败时）
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-${{ matrix.slug }}
+          path: build/${{ matrix.slug }}/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  package:
+    name: 打包全部编译产物
+    needs: [select, build]
+    if: needs.select.outputs.count != '0' && always() && needs.build.result != 'cancelled'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 下载全部插件产物
+        uses: actions/download-artifact@v4
+        with:
+          path: built
+          pattern: muse-*
+          merge-multiple: false
+      - name: 打包成一个 zip
+        run: |
+          cd built
+          zip -r ../Muse-FCPX-Plugins-Built.zip .
+          ls -lh ../Muse-FCPX-Plugins-Built.zip
+      - name: 上传总包
+        uses: actions/upload-artifact@v4
+        with:
+          name: Muse-FCPX-Plugins-Built
+          path: Muse-FCPX-Plugins-Built.zip
+          retention-days: 7
+          if-no-files-found: error

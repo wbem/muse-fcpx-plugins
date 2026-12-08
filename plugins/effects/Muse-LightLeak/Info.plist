@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>com.muse.fxplug.lightleak</string>
+	<key>CFBundleName</key>
+	<string>Muse Light Leak</string>
+	<key>CFBundleDisplayName</key>
+	<string>Muse Light Leak</string>
+	<key>CFBundleVersion</key>
+	<string>1.0</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundlePackageType</key>
+	<string>XPC!</string>
+	<key>PrincipalClass</key>
+	<string>FxPrincipal</string>
+	<key>Protocol</key>
+	<string>PROXPCProtocol</string>
+	<key>Attributes</key>
+	<dict>
+		<key>com.apple.protocol</key>
+		<string>FxPlug</string>
+		<key>com.apple.version</key>
+		<string>1.0</string>
+	</dict>
+	<key>RunLoopType</key>
+	<string>_NSApplication</string>
+	<key>JoinExistingSession</key>
+	<true/>
+	<key>_AdditionalSubServices</key>
+	<dict>
+		<key>viewbridge</key>
+		<true/>
+	</dict>
+	<key>ProPlugDynamicRegistration</key>
+	<false/>
+	<key>ProPlugPlugInGroupList</key>
+	<array>
+		<dict>
+			<key>groupName</key>
+			<string>Muse</string>
+			<key>groupUUID</key>
+			<string>F68F9AD7-0A54-58C0-A8A9-D9C273F39B21</string>
+		</dict>
+	</array>
+	<key>ProPlugPlugInList</key>
+	<array>
+		<dict>
+			<key>className</key>
+			<string>MuseLightLeakFilter</string>
+			<key>displayName</key>
+			<string>Muse Light Leak</string>
+			<key>infoString</key>
+			<string>Muse Light Leak — Muse 插件包（漏光胶片烧蚀）</string>
+			<key>version</key>
+			<string>1.0</string>
+			<key>UUID</key>
+			<string>C36B006B-72C6-55EF-8000-4E10510B96FD</string>
+			<key>groupUUID</key>
+			<string>F68F9AD7-0A54-58C0-A8A9-D9C273F39B21</string>
+			<key>protocolNames</key>
+		<array>
+				<string>FxFilter</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

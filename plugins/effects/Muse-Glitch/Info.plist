@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>com.muse.fxplug.glitch</string>
+	<key>CFBundleName</key>
+	<string>Muse Glitch</string>
+	<key>CFBundleDisplayName</key>
+	<string>Muse Glitch</string>
+	<key>CFBundleVersion</key>
+	<string>1.0</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundlePackageType</key>
+	<string>XPC!</string>
+	<key>PrincipalClass</key>
+	<string>FxPrincipal</string>
+	<key>Protocol</key>
+	<string>PROXPCProtocol</string>
+	<key>Attributes</key>
+	<dict>
+		<key>com.apple.protocol</key>
+		<string>FxPlug</string>
+		<key>com.apple.version</key>
+		<string>1.0</string>
+	</dict>
+	<key>RunLoopType</key>
+	<string>_NSApplication</string>
+	<key>JoinExistingSession</key>
+	<true/>
+	<key>_AdditionalSubServices</key>
+	<dict>
+		<key>viewbridge</key>
+		<true/>
+	</dict>
+	<key>ProPlugDynamicRegistration</key>
+	<false/>
+	<key>ProPlugPlugInGroupList</key>
+	<array>
+		<dict>
+			<key>groupName</key>
+			<string>Muse</string>
+			<key>groupUUID</key>
+			<string>5BF2EB89-09FD-550F-9EC7-F5C88904C08B</string>
+		</dict>
+	</array>
+	<key>ProPlugPlugInList</key>
+	<array>
+		<dict>
+			<key>className</key>
+			<string>MuseGlitchFilter</string>
+			<key>displayName</key>
+			<string>Muse Glitch</string>
+			<key>infoString</key>
+			<string>Muse Glitch — Muse 插件包（故障科技风）</string>
+			<key>version</key>
+			<string>1.0</string>
+			<key>UUID</key>
+			<string>7567EDDD-3F09-5491-8882-C5CDE25B8069</string>
+			<key>groupUUID</key>
+			<string>5BF2EB89-09FD-550F-9EC7-F5C88904C08B</string>
+			<key>protocolNames</key>
+		<array>
+				<string>FxFilter</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

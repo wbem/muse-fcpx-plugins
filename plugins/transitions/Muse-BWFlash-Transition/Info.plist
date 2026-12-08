@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>com.muse.fxplug.bwflash-transition</string>
+	<key>CFBundleName</key>
+	<string>Muse BW Flash Transition</string>
+	<key>CFBundleDisplayName</key>
+	<string>Muse BW Flash Transition</string>
+	<key>CFBundleVersion</key>
+	<string>1.0</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundlePackageType</key>
+	<string>XPC!</string>
+	<key>PrincipalClass</key>
+	<string>FxPrincipal</string>
+	<key>Protocol</key>
+	<string>PROXPCProtocol</string>
+	<key>Attributes</key>
+	<dict>
+		<key>com.apple.protocol</key>
+		<string>FxPlug</string>
+		<key>com.apple.version</key>
+		<string>1.0</string>
+	</dict>
+	<key>RunLoopType</key>
+	<string>_NSApplication</string>
+	<key>JoinExistingSession</key>
+	<true/>
+	<key>_AdditionalSubServices</key>
+	<dict>
+		<key>viewbridge</key>
+		<true/>
+	</dict>
+	<key>ProPlugDynamicRegistration</key>
+	<false/>
+	<key>ProPlugPlugInGroupList</key>
+	<array>
+		<dict>
+			<key>groupName</key>
+			<string>Muse</string>
+			<key>groupUUID</key>
+			<string>F68F9AD7-0A54-58C0-A8A9-D9C273F39B21</string>
+		</dict>
+	</array>
+	<key>ProPlugPlugInList</key>
+	<array>
+		<dict>
+			<key>className</key>
+			<string>MuseBWFlashTransitionFilter</string>
+			<key>displayName</key>
+			<string>Muse BW Flash Transition</string>
+			<key>infoString</key>
+			<string>Muse BW Flash Transition — Muse 插件包（黑白闪切）</string>
+			<key>version</key>
+			<string>1.0</string>
+			<key>UUID</key>
+			<string>03846E02-6B99-50AE-B45E-E9DC08CA1B60</string>
+			<key>groupUUID</key>
+			<string>F68F9AD7-0A54-58C0-A8A9-D9C273F39B21</string>
+			<key>protocolNames</key>
+		<array>
+				<string>FxTransition</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

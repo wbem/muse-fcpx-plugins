@@ -1,0 +1,24 @@
+# 构建产物与本地 Xcode 文件
+build/
+dist/
+DerivedData/
+*.xcuserdata/
+*.xcworkspace/xcuserdata/
+*.app/
+*.xpc/
+
+# FxPlug 4 SDK 安装包：绝不进仓库（Apple 的 SDK，用户自己提供，见 README 第 2 步）
+*.pkg
+*.dmg
+FxPlug*.zip
+sdk/
+fxplug-sdk-download/
+
+# macOS / 编辑器
+.DS_Store
+*.swp
+*~
+
+# 本地打包的仓库 zip（只发给用户，不提交）
+Muse-FCPX-GitHub-CI.zip
+Muse-FCPX-Plugins-Built.zip
